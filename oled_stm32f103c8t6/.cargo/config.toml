@@ -1,0 +1,11 @@
+# 本项目专用的 Cargo 设置（在这个文件夹里运行 cargo 时自动生效）
+
+[build]
+# 编译目标：Cortex-M3（STM32F103），有了这行直接 cargo build 就行
+target = "thumbv7m-none-eabi"
+
+[target.thumbv7m-none-eabi]
+# cargo run = 编译完用 ST-Link 烧进芯片并复位运行
+runner = ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "E:/Rust/stm32-flash.ps1"]
+# 链接时用 cortex-m-rt 的链接脚本 link.x（它会读 memory.x）
+rustflags = ["-C", "link-arg=-Tlink.x"]

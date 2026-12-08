@@ -1,0 +1,55 @@
+# Cargo.toml：项目的“清单”，相当于 C 工程的 Makefile + 依赖列表。
+# Cargo 是 Rust 的构建工具 + 包管理器，会根据这里自动下载依赖、编译程序。
+
+[package]
+name = "pwm_led"      # 项目名，也是编译出来的程序文件名
+version = "0.1.0"
+edition = "2021"      # Rust 语言版本（语法规则版本，不是编译器版本）
+default-run = "main1" # 有多个程序时，`cargo run` 不加 --bin 就运行这个（想默认烧参考答案就改成 "pwm_led"）
+
+# ── 这个项目里有哪些程序（binary） ──
+# 每个 [[bin]] 是一个独立的程序，各有自己的 #[entry] 入口：
+#   name  = 程序名，编译/烧录时用 --bin 指定
+#   path  = 源文件位置
+#   test / bench = false：单片机上没有测试框架（test 库），
+#                         关掉后 VS Code 就不会报 “can't find crate for `test`”
+# 用法：cargo run --release --bin pwm_led   （参考答案）
+#       cargo run --release --bin main1     （你的练习）
+# （双中括号 [[...]] 表示“可以写很多个”，以后再加 main2 就照样再写一段）
+[[bin]]
+name = "pwm_led"
+path = "src/main.rs"
+test = false
+bench = false
+
+[[bin]]
+name = "main1"
+path = "src/main1.rs"
+test = false
+bench = false
+
+# 依赖的第三方库（Rust 里叫 crate），Cargo 会自动从 crates.io 下载。
+[dependencies]
+# Cortex-M 内核的底层支持（中断开关、内核外设等）。
+# critical-section-single-core：告诉其它库“这是单核芯片”，关中断就能保证操作不被打断。
+cortex-m = { version = "0.7", features = ["critical-section-single-core"] }
+# 启动代码：上电后初始化内存、建立中断向量表，然后跳到 #[entry] 函数。
+cortex-m-rt = "0.7"
+# 程序 panic（出现无法继续的错误）时原地停住。
+panic-halt = "1.0"
+# STM32F1 系列的硬件抽象层（HAL），提供 GPIO、定时器、PWM 等好用的接口。
+#   stm32f103：具体芯片型号
+#   medium：中等容量芯片（C8T6 有 64K Flash，属于 medium density）
+#   rt：启用中断向量表，配合 cortex-m-rt 使用
+stm32f1xx-hal = { version = "0.10", features = ["stm32f103", "medium", "rt"] }
+
+# 编译选项。`cargo build` 用 dev，`cargo build --release` 用 release。
+[profile.dev]
+opt-level = "s"       # 按体积优化。不优化的调试版太大，可能塞不进 64K Flash
+debug = true          # 保留调试信息（只存在电脑上的 ELF 里，不会烧进芯片、不占 Flash）
+
+[profile.release]
+opt-level = "s"
+debug = true
+lto = true            # 链接时优化：跨库内联、删掉没用的代码，程序更小更快
+codegen-units = 1     # 整体一起编译，优化效果更好（编译稍慢）

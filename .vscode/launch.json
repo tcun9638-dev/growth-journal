@@ -1,0 +1,47 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            // F5: 编译 -> ST-Link 下载 main1 (你的练习) -> 停在 main
+            "name": "ST-Link 调试 main1 (练习)",
+            "type": "stlinkgdbtarget",
+            "request": "launch",
+            "origin": "snippet",
+            "cwd": "${workspaceFolder}/pwm_led",
+            "preLaunchTask": "cargo build",
+            "deviceName": "STM32F103C8",
+            "deviceCore": "Cortex-M3",
+            "svdPath": "E:/STM32KAFA/ARM/PACK/Keil/STM32F1xx_DFP/2.2.0/SVD/STM32F103xx.svd",
+            "serverInterface": "SWD",
+            "serverReset": "Software system reset",
+            "runEntry": "main",
+            "imagesAndSymbols": [
+                {
+                    "imageFileName": "${workspaceFolder}/pwm_led/target/thumbv7m-none-eabi/debug/main1",
+                    "symbolFileName": "${workspaceFolder}/pwm_led/target/thumbv7m-none-eabi/debug/main1"
+                }
+            ]
+        },
+        {
+            // F5: 编译 -> ST-Link 下载 pwm_led (参考答案) -> 停在 main
+            "name": "ST-Link 调试 pwm_led (参考答案)",
+            "type": "stlinkgdbtarget",
+            "request": "launch",
+            "origin": "snippet",
+            "cwd": "${workspaceFolder}/pwm_led",
+            "preLaunchTask": "cargo build",
+            "deviceName": "STM32F103C8",
+            "deviceCore": "Cortex-M3",
+            "svdPath": "E:/STM32KAFA/ARM/PACK/Keil/STM32F1xx_DFP/2.2.0/SVD/STM32F103xx.svd",
+            "serverInterface": "SWD",
+            "serverReset": "Software system reset",
+            "runEntry": "main",
+            "imagesAndSymbols": [
+                {
+                    "imageFileName": "${workspaceFolder}/pwm_led/target/thumbv7m-none-eabi/debug/pwm_led",
+                    "symbolFileName": "${workspaceFolder}/pwm_led/target/thumbv7m-none-eabi/debug/pwm_led"
+                }
+            ]
+        }
+    ]
+}

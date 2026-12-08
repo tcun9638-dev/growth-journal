@@ -1,0 +1,19 @@
+{
+    // 这个窗口打开的是 rust 文件夹, 工程在子目录里, 告诉 rust-analyzer 去哪找
+    "rust-analyzer.linkedProjects": ["pwm_led/Cargo.toml"],
+    // 只按单片机目标检查 (no_std 工程按 Windows 主机检查会报一堆假错误)
+    "rust-analyzer.cargo.target": "thumbv7m-none-eabi",
+    "rust-analyzer.check.allTargets": false,
+    "rust-analyzer.server.path": "E:/Rust/.cargo/bin/rust-analyzer.exe",
+    "rust-analyzer.server.extraEnv": {
+        "RUSTUP_HOME": "E:/Rust/.rustup",
+        "CARGO_HOME": "E:/Rust/.cargo"
+    },
+    "rust-analyzer.cargo.extraEnv": {
+        "RUSTUP_HOME": "E:/Rust/.rustup",
+        "CARGO_HOME": "E:/Rust/.cargo"
+    },
+    // 这里没有 CMake 工程, 别让 CMake 扩展来接管 F5
+    "cmake.configureOnOpen": false,
+    "cmake.ignoreCMakeListsMissing": true
+}

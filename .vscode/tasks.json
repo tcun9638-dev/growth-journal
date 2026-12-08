@@ -1,0 +1,39 @@
+{
+    "version": "2.0.0",
+    "options": {
+        "cwd": "${workspaceFolder}/pwm_led",
+        "env": {
+            "RUSTUP_HOME": "E:/Rust/.rustup",
+            "CARGO_HOME": "E:/Rust/.cargo",
+            "PATH": "E:/Rust/.cargo/bin;${env:PATH}"
+        }
+    },
+    "tasks": [
+        {
+            // F5 调试前自动执行: 编译所有程序 (main1 和 pwm_led) 的调试版
+            "label": "cargo build",
+            "type": "process",
+            "command": "E:/Rust/.cargo/bin/cargo.exe",
+            "args": ["build"],
+            "group": { "kind": "build", "isDefault": true },
+            "problemMatcher": { "base": "$rustc", "fileLocation": ["relative", "${workspaceFolder}/pwm_led"] }
+        },
+        {
+            // 运行时会弹出列表让你选烧哪个程序
+            "label": "烧录 (不调试)",
+            "type": "process",
+            "command": "E:/Rust/.cargo/bin/cargo.exe",
+            "args": ["run", "--release", "--bin", "${input:bin}"],
+            "problemMatcher": { "base": "$rustc", "fileLocation": ["relative", "${workspaceFolder}/pwm_led"] }
+        }
+    ],
+    "inputs": [
+        {
+            "id": "bin",
+            "type": "pickString",
+            "description": "烧录哪个程序?",
+            "options": ["main1", "pwm_led"],
+            "default": "main1"
+        }
+    ]
+}

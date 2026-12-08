@@ -1,0 +1,23 @@
+{
+    // 只按单片机目标分析代码（不然会报一堆假错误）
+    "rust-analyzer.cargo.target": "thumbv7m-none-eabi",
+    "rust-analyzer.check.allTargets": false,
+    "rust-analyzer.server.path": "E:/Rust/.cargo/bin/rust-analyzer.exe",
+    "rust-analyzer.server.extraEnv": {
+        "RUSTUP_HOME": "E:/Rust/.rustup",
+        "CARGO_HOME": "E:/Rust/.cargo"
+    },
+    "rust-analyzer.cargo.extraEnv": {
+        "RUSTUP_HOME": "E:/Rust/.rustup",
+        "CARGO_HOME": "E:/Rust/.cargo"
+    },
+    // 这不是 CMake 工程，别让 CMake 扩展抢 F5
+    "cmake.configureOnOpen": false,
+    "cmake.ignoreCMakeListsMissing": true,
+    // 在 VS Code 终端里也能直接用 cargo
+    "terminal.integrated.env.windows": {
+        "RUSTUP_HOME": "E:/Rust/.rustup",
+        "CARGO_HOME": "E:/Rust/.cargo",
+        "PATH": "E:/Rust/.cargo/bin;${env:PATH}"
+    }
+}

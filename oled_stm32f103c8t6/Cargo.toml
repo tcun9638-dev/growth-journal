@@ -1,0 +1,32 @@
+# Cargo.toml：项目的“清单”（项目名 + 依赖库 + 编译选项），相当于 Keil 的工程文件。
+
+[package]
+name = "oled_stm32f103c8t6"     # 项目名，也是编译出来的程序文件名
+version = "0.1.0"
+edition = "2021"
+
+# 程序入口文件。以后想在同一个项目里再写一个程序（比如练习 main1），
+# 就照这个样子再加一段 [[bin]]，name 换个名字、path 指向新文件。
+[[bin]]
+name = "oled_stm32f103c8t6"
+path = "src/main.rs"
+test = false          # 单片机上没有测试框架，关掉，避免 VS Code 报假错误
+bench = false
+
+# 依赖的第三方库，Cargo 会自动下载（第一次编译时）。
+[dependencies]
+cortex-m = { version = "0.7", features = ["critical-section-single-core"] } # Cortex-M 内核支持
+cortex-m-rt = "0.7"   # 启动代码：上电后初始化内存，再跳到 #[entry] 函数
+panic-halt = "1.0"    # 程序出错（panic）时原地停住
+# STM32F1 的 HAL 库：stm32f103 = 芯片型号，medium = 64K Flash 的中容量型号（C8T6）
+stm32f1xx-hal = { version = "0.10", features = ["stm32f103", "medium", "rt"] }
+
+[profile.dev]          # cargo build / F5 调试 用这一套
+opt-level = "s"        # 按体积优化，不然调试版可能塞不进 64K Flash
+debug = true
+
+[profile.release]      # cargo build --release / 烧录 用这一套
+opt-level = "s"
+debug = true           # 调试信息只留在电脑上，不占芯片 Flash
+lto = true
+codegen-units = 1

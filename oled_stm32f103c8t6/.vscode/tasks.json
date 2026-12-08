@@ -1,0 +1,28 @@
+{
+    "version": "2.0.0",
+    "options": {
+        "env": {
+            "RUSTUP_HOME": "E:/Rust/.rustup",
+            "CARGO_HOME": "E:/Rust/.cargo",
+            "PATH": "E:/Rust/.cargo/bin;${env:PATH}"
+        }
+    },
+    "tasks": [
+        {
+            // Ctrl+Shift+B
+            "label": "cargo build",
+            "type": "process",
+            "command": "E:/Rust/.cargo/bin/cargo.exe",
+            "args": ["build"],
+            "group": { "kind": "build", "isDefault": true },
+            "problemMatcher": ["$rustc"]
+        },
+        {
+            "label": "烧录 (不调试)",
+            "type": "process",
+            "command": "E:/Rust/.cargo/bin/cargo.exe",
+            "args": ["run", "--release"],
+            "problemMatcher": ["$rustc"]
+        }
+    ]
+}
