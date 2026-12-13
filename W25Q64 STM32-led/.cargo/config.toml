@@ -1,0 +1,15 @@
+# .cargo/config.toml：本项目专用的 Cargo 设置，在这个目录里执行 cargo 命令时自动生效。
+
+[build]
+# 默认编译目标：thumbv7m-none-eabi = Cortex-M3 内核（STM32F103 就是 M3），
+#   none 表示没有操作系统，eabi 是嵌入式的调用约定。
+# 有了这一行，直接 `cargo build` 就行，不用每次都加 --target。
+target = "thumbv7m-none-eabi"
+
+[target.thumbv7m-none-eabi]
+# cargo run 时用 ST-Link 烧录并复位运行 (共用脚本, 走 STM32_Programmer_CLI, 不需要 probe-rs)
+# 想改回 probe-rs: runner = "probe-rs run --chip STM32F103C8"
+runner = ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "E:/Rust/stm32-flash.ps1"]
+# 传给编译器的额外参数：链接时使用 cortex-m-rt 提供的链接脚本 link.x
+# （link.x 里会引用上面的 memory.x）。
+rustflags = ["-C", "link-arg=-Tlink.x"]

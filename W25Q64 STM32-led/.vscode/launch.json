@@ -1,0 +1,27 @@
+﻿{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            // F5: cargo build -> ST-Link 下载 -> 停在 main
+            "name": "ST-Link 调试 W25Q64 + OLED",
+            "type": "stlinkgdbtarget",
+            "request": "launch",
+            "origin": "snippet",
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "cargo build",
+            "deviceName": "STM32F103C8",
+            "deviceCore": "Cortex-M3",
+            "svdPath": "E:/STM32KAFA/ARM/PACK/Keil/STM32F1xx_DFP/2.2.0/SVD/STM32F103xx.svd",
+            "serverInterface": "SWD",
+            "serverReset": "Software system reset",
+            "runEntry": "main",
+            "imagesAndSymbols": [
+                {
+                    "imageFileName": "${workspaceFolder}/target/thumbv7m-none-eabi/debug/main1",
+                    "symbolFileName": "${workspaceFolder}/target/thumbv7m-none-eabi/debug/main1"
+                }
+            ]
+        }
+    ]
+}
+

@@ -1,0 +1,15 @@
+{
+    // 只检查嵌入式目标, 不要按 Windows 主机去分析 (no_std 工程在主机上会报一堆假错误)
+    "rust-analyzer.cargo.target": "thumbv7m-none-eabi",
+    "rust-analyzer.check.allTargets": false,
+    // Rust 装在 E:/Rust; 即使 VS Code 是在装 Rust 之前启动的也能找到
+    "rust-analyzer.server.path": "E:/Rust/.cargo/bin/rust-analyzer.exe",
+    "rust-analyzer.server.extraEnv": {
+        "RUSTUP_HOME": "E:/Rust/.rustup",
+        "CARGO_HOME": "E:/Rust/.cargo"
+    },
+    "rust-analyzer.cargo.extraEnv": {
+        "RUSTUP_HOME": "E:/Rust/.rustup",
+        "CARGO_HOME": "E:/Rust/.cargo"
+    }
+}
