@@ -1,0 +1,22 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "C562 编译当前主程序",
+      "type": "process",
+      "command": "cargo",
+      "args": ["build", "--release", "--locked", "--offline"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "group": {"kind": "build", "isDefault": true},
+      "problemMatcher": "$rustc"
+    },
+    {
+      "label": "C562 编译全部示例",
+      "type": "process",
+      "command": "cargo",
+      "args": ["firmware", "--locked", "--offline"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "problemMatcher": "$rustc"
+    }
+  ]
+}

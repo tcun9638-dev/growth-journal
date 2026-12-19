@@ -1,0 +1,6 @@
+{
+  "rust-analyzer.linkedProjects": ["Cargo.toml"],
+  "rust-analyzer.cargo.target": "thumbv8m.main-none-eabihf",
+  "rust-analyzer.check.allTargets": false,
+  "cmake.configureOnOpen": false
+}

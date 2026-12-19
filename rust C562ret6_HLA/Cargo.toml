@@ -1,0 +1,32 @@
+[package]
+name = "c562"
+version = "0.1.0"
+edition = "2021"
+default-run = "c562"
+publish = false
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "c562"
+path = "src/main.rs"
+test = false
+bench = false
+
+[dependencies]
+embedded-hal = "1.0"
+
+[target.'cfg(target_os = "none")'.dependencies]
+cortex-m = "0.7"
+cortex-m-rt = { version = "0.7", features = ["set-vtor"] }
+panic-halt = "1.0"
+
+[profile.dev]
+opt-level = 1
+
+[profile.release]
+opt-level = "s"
+debug = true
+lto = true
+codegen-units = 1

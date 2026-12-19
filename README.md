@@ -6,6 +6,12 @@
 
 **第一次来？** 只有 STM32F103C8T6 开发板就从 PC13 闪灯开始。有外接 SPI Flash 和 OLED，可以直接看最后一个实验。
 
+## STM32C562RET6 · Rust 外设库
+
+[c562 使用说明与源码](rust%20C562ret6_HLA) · [七个示例](rust%20C562ret6_HLA/examples) · [在自己的工程中引用](rust%20C562ret6_HLA/README.md#新建独立工程)
+
+适用于 NUCLEO-C562RE，提供 GPIO、按键消抖、延时、PWM、ADC、串口、I²C 和 SPI。请单独打开库目录，使用该目录下的 Cortex-M33 编译配置。
+
 ## 现有实验 · STM32F103C8T6
 
 下列四个目标已用 Rust 1.100.1 交叉编译通过（源码 `82a3fe1`）。表中是源码预期行为，实板结果待记录。
@@ -29,7 +35,7 @@
 
 ## 本地构建
 
-安装 Rust 和 rustup 后，在仓库根目录执行。三个工程独立构建，均使用 `no_std`、`stm32f1xx-hal` 和 8 MHz 外部时钟。下面的命令只编译，不烧录。
+安装 Rust 和 rustup 后，在仓库根目录执行。以下三个 F103 工程独立构建，均使用 `no_std`、`stm32f1xx-hal` 和 8 MHz 外部时钟。下面的命令只编译，不烧录。
 
 ```sh
 rustup target add thumbv7m-none-eabi
@@ -49,7 +55,7 @@ cargo build --locked --release --bin main1
 
 ## 接下来做什么
 
-1. **STM32C562** · 在 NUCLEO-C562RE 上实现 Rust 底层库，从 GPIO、时钟和串口开始。
+1. **STM32C562** · 在 NUCLEO-C562RE 上逐项验证库中的外设示例。
 2. **ESP32-S3** · 记录 Rust 环境搭建和调试过程，先实现 STM32C562 ↔ ESP32-S3 双向通信。
 3. **英飞凌 TRAVEO 智能车** · 保留 C 侧启动和板级初始化，让 Rust 接管应用主循环。
 4. **PCB** · 随硬件版本整理原理图、布局、物料清单和上电记录。
